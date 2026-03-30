@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}My Profile - SecureFlow{% endblock %}
+
+{% block content %}
+<h2>Account Settings</h2>
+
+<div class="flex gap-4" style="flex-wrap: wrap;">
+    <div class="card" style="flex: 1; min-width: 300px;">
+        <h3>Profile Information</h3>
+        <form method="POST" action="{{ url_for('profile.index') }}">
+            <div class="form-group">
+                <label class="form-label">Username</label>
+                <input type="text" class="form-control" value="{{ user.username }}" disabled>
+                <small style="color: var(--text-secondary);">Username cannot be changed.</small>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" value="{{ user.email }}" disabled>
+            </div>
+
+            <div class="form-group mt-4">
+                <label for="bio" class="form-label">About You / Company Bio</label>
+                <textarea id="bio" name="bio" class="form-control"
+                    placeholder="Tell us about your organization...">{{ user.bio }}</textarea>
+                <small style="color: var(--text-secondary); display: block; margin-top: 0.5rem;">
+                    This bio is visible to support staff to better understand your context.
+                    <br>
+                    <strong>Note:</strong> We support basic HTML formatting for lists or emphasis in your bio.
+                </small>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Update Profile</button>
+        </form>
+
+        {% if user.bio %}
+        <div class="mt-4 p-4"
+            style="background-color: var(--bg-color); border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+            <h4
+                style="font-size: 0.875rem; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 0.5rem;">
+                Current Profile Preview</h4>
+            <!-- VULNERABILITY: Renders bio safely or unsafely depending on the backend, but since backend stores it, | safe exposes stored XSS -->
+            <div class="bio-content">
+                {{ user.bio | safe }}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="card" style="flex: 1; min-width: 300px; height: fit-content;">
+        <h3>Security</h3>
+        <form method="POST" action="{{ url_for('profile.update_password') }}">
+            <div class="form-group">
+                <label for="new_password" class="form-label">New Password</label>
+                <input type="password" id="new_password" name="new_password" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-outline"
+                style="border-color: var(--danger-color); color: var(--danger-color);">Change Password</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

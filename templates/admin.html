@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Panel - SecureFlow{% endblock %}
+
+{% block content %}
+<div class="flex justify-between items-center mb-4">
+    <h2 style="color: var(--warning-color);">System Administration</h2>
+</div>
+
+<div class="flex gap-4">
+    <!-- Users Column -->
+    <div class="card" style="flex: 1;">
+        <h3>Registered Users</h3>
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Role</th>
+                        <th>Login Failures</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for u in users %}
+                    <tr>
+                        <td>{{ u.id }}</td>
+                        <td>{{ u.username }}</td>
+                        <td>
+                            {% if u.role == 'admin' %}
+                            <span class="badge badge-Medium">{{ u.role }}</span>
+                            {% else %}
+                            <span class="badge badge-Open">{{ u.role }}</span>
+                            {% endif %}
+                        </td>
+                        <td
+                            style="{% if u.failed_logins > 0 %}color: var(--danger-color); font-weight: bold;{% endif %}">
+                            {{ u.failed_logins }}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Tickets Column -->
+    <div class="card" style="flex: 1;">
+        <h3>Latest Tickets (Global)</h3>
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Ticket</th>
+                        <th>Submitter</th>
+                        <th>State</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for t in tickets %}
+                    <tr>
+                        <td>
+                            <a href="{{ url_for('tickets.view', id=t.id) }}">#{{ t.id }} - {{ t.title[:20] }}{% if
+                                t.title|length > 20 %}...{% endif %}</a>
+                        </td>
+                        <td>{{ t.username }}</td>
+                        <td><span class="badge badge-{{ t.status }}">{{ t.status }}</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

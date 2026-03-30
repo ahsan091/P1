@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}SecureFlow - IT Solutions{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>Streamlined IT Solutions for Growing Businesses</h1>
+    <p>Professional managed IT services, cloud architecture, and responsive support helpdesk designed for modern
+        organizations.</p>
+    {% if not session.user_id %}
+    <div class="flex items-center justify-center gap-4">
+        <a href="{{ url_for('auth.register') }}" class="btn btn-primary"
+            style="padding: 0.75rem 2rem; font-size: 1.1rem;">Get Started</a>
+    </div>
+    {% else %}
+    <a href="{{ url_for('dashboard.index') }}" class="btn btn-primary"
+        style="padding: 0.75rem 2rem; font-size: 1.1rem;">Go to Dashboard</a>
+    {% endif %}
+</div>
+
+<div class="mt-4 flex gap-4" style="flex-wrap: wrap;">
+    <div class="card" style="flex: 1; min-width: 300px;">
+        <h3>24/7 Priority Support</h3>
+        <p>Submit tickets through our secure portal and get immediate responses from our expert technicians.</p>
+    </div>
+    <div class="card" style="flex: 1; min-width: 300px;">
+        <h3>Cloud Management</h3>
+        <p>Seamless orchestration of your cloud infrastructure with maximum uptime and security guarantees.</p>
+    </div>
+    <div class="card" style="flex: 1; min-width: 300px;">
+        <h3>Security First</h3>
+        <p>We implement military-grade encryption and secure access controls to protect your business data at all times.
+        </p>
+    </div>
+</div>
+{% endblock %}

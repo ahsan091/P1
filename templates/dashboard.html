@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - SecureFlow{% endblock %}
+
+{% block content %}
+<div class="flex justify-between items-center mb-4">
+    <h2>Welcome back, {{ session.username }}!</h2>
+    <a href="{{ url_for('tickets.create') }}" class="btn btn-primary">+ New Ticket</a>
+</div>
+
+<div class="flex gap-4 mb-4">
+    <div class="card" style="flex: 1;">
+        <h4 style="color: var(--text-secondary); margin-bottom: 0.5rem;">Total Tickets</h4>
+        <div style="font-size: 2.5rem; font-weight: 700; color: var(--primary-color);">{{ tickets_count }}</div>
+    </div>
+    <div class="card" style="flex: 1;">
+        <h4 style="color: var(--text-secondary); margin-bottom: 0.5rem;">Account Type</h4>
+        <div style="font-size: 1.5rem; font-weight: 600; text-transform: capitalize; margin-top: 0.5rem;">{{
+            session.role }}</div>
+    </div>
+    <div class="card" style="flex: 1;">
+        <h4 style="color: var(--text-secondary); margin-bottom: 0.5rem;">Platform Status</h4>
+        <div style="font-size: 1.5rem; font-weight: 600; color: var(--success-color); margin-top: 0.5rem;">All Systems
+            Operational</div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="flex justify-between items-center mb-4">
+        <h3>Recent Tickets</h3>
+        <a href="{{ url_for('tickets.index') }}">View All &rarr;</a>
+    </div>
+
+    {% if tickets %}
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for t in tickets %}
+                <tr>
+                    <td>#{{ t.id }}</td>
+                    <td style="font-weight: 500;">{{ t.title }}</td>
+                    <td><span class="badge badge-{{ t.priority }}">{{ t.priority }}</span></td>
+                    <td><span class="badge badge-{{ t.status }}">{{ t.status }}</span></td>
+                    <td>{{ t.created_at[:10] }}</td>
+                    <td><a href="{{ url_for('tickets.view', id=t.id) }}" class="btn btn-outline"
+                            style="padding: 0.25rem 0.5rem;">View</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="text-center" style="padding: 2rem 0;">No active tickets right now.</p>
+    {% endif %}
+</div>
+{% endblock %}

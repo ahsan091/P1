@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}New Ticket - SecureFlow{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <a href="{{ url_for('tickets.index') }}" style="color: var(--text-secondary);">&larr; Back to Tickets</a>
+</div>
+
+<div class="card" style="max-width: 800px; margin: 0 auto;">
+    <h2 class="mb-4">Submit New Support Request</h2>
+
+    <form method="POST" action="{{ url_for('tickets.create') }}">
+        <div class="form-group">
+            <label for="title" class="form-label">Subject / Title</label>
+            <input type="text" id="title" name="title" class="form-control" required
+                placeholder="Brief description of the issue">
+        </div>
+
+        <div class="form-group">
+            <label for="priority" class="form-label">Priority Level</label>
+            <select id="priority" name="priority" class="form-control" required
+                style="appearance: none; background-color: var(--bg-color);">
+                <option value="Low">Low - General inquiry or non-critical issue</option>
+                <option value="Medium" selected>Medium - Degraded service but workaround exists</option>
+                <option value="High">High - Core service is down, blocking operations</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="description" class="form-label">Detailed Description</label>
+            <textarea id="description" name="description" class="form-control" required
+                placeholder="Please provide as much detail as possible to help us resolve the issue quickly..."
+                style="min-height: 200px;"></textarea>
+            <small style="color: var(--text-secondary); display: block; margin-top: 0.5rem;">
+                Note: Standard markdown and HTML format tags are supported for structured details.
+            </small>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Submit Ticket</button>
+        <a href="{{ url_for('tickets.index') }}" class="btn btn-outline" style="margin-left: 1rem;">Cancel</a>
+    </form>
+</div>
+{% endblock %}
