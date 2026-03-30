@@ -84,6 +84,3 @@ This laboratory demonstrates several industry-standard OWASP Top 10 vulnerabilit
    # python app.py
    ```
    Navigate to `http://localhost:5000` in your browser.
-
-## 📝 License
-This project is for educational and ethical penetration testing purposes only. Licensed under the MIT License.
